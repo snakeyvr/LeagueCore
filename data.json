@@ -1,0 +1,547 @@
+{
+  "guilds": {
+    "1561845003452547152": {
+      "features": {
+        "overview": true,
+        "awards": true,
+        "fixtures": true,
+        "schedule": true,
+        "standings": true,
+        "totw": true,
+        "comp_settings": true,
+        "transfer_dashboard": true,
+        "teams": true,
+        "signings": true,
+        "loans": true,
+        "transfers": true,
+        "activity": true,
+        "stats_log": true,
+        "settings": true,
+        "profiles": true
+      },
+      "teams": {},
+      "release_requests": [],
+      "competitions": [],
+      "season": 1,
+      "stats_log": [],
+      "default_team_budget": 0,
+      "profiles": {
+        "1330349371820081253": {
+          "position": "Not set",
+          "value": "£0",
+          "leaderboard_rank": "Unranked",
+          "goals": "36",
+          "assists": "109",
+          "goalkeeper_clean_sheets": "150",
+          "defender_clean_sheets": "160",
+          "banner_url": "",
+          "value_rewards": {
+            "goals": {
+              "count": 36,
+              "total": 3600000
+            },
+            "assists": {
+              "count": 109,
+              "total": 5450000
+            },
+            "goalkeeper_clean_sheets": {
+              "count": 150,
+              "total": 11250000
+            },
+            "defender_clean_sheets": {
+              "count": 160,
+              "total": 12000000
+            }
+          }
+        }
+      },
+      "manager_role_id": null,
+      "manager_role_assignments": {},
+      "signing_offers": []
+    },
+    "1565164291940941905": {
+      "teams": {},
+      "release_requests": [],
+      "features": {
+        "overview": true,
+        "awards": true,
+        "fixtures": true,
+        "schedule": true,
+        "standings": true,
+        "totw": true,
+        "comp_settings": true,
+        "transfer_dashboard": true,
+        "teams": true,
+        "signings": true,
+        "loans": true,
+        "transfers": true,
+        "activity": true,
+        "stats_log": true,
+        "settings": true,
+        "profiles": true
+      },
+      "competitions": [],
+      "season": 1,
+      "stats_log": [],
+      "default_team_budget": 0,
+      "profiles": {},
+      "manager_role_id": null,
+      "manager_role_assignments": {},
+      "signing_offers": []
+    },
+    "1470180548897931336": {
+      "teams": {
+        "Young Betis": {
+          "manager_id": "1330349371820081253",
+          "balance": 1000000,
+          "players": [
+            "1330349371820081253"
+          ],
+          "emoji": "",
+          "color": "#D00017",
+          "role_id": null
+        },
+        "TEAM": {
+          "manager_id": "1338945859018031177",
+          "balance": 1000000,
+          "players": [],
+          "emoji": "",
+          "color": "#D00017",
+          "role_id": null
+        },
+        "Real Madrid": {
+          "manager_id": "1485102919995883730",
+          "balance": 1000000,
+          "players": [],
+          "emoji": "",
+          "color": "#D00017",
+          "role_id": "1569175397394948187"
+        },
+        "Blue": {
+          "manager_id": "1507666735392620675",
+          "balance": 1000000,
+          "players": [],
+          "emoji": "",
+          "color": "#D00017",
+          "role_id": "1569175461018345572"
+        },
+        "Red": {
+          "manager_id": "1358932831354486907",
+          "balance": 1000000,
+          "players": [],
+          "emoji": "",
+          "color": "#D00017",
+          "role_id": "1569175532652859552"
+        },
+        "Black": {
+          "manager_id": "1358932831354486907",
+          "balance": 1000000,
+          "players": [],
+          "emoji": "",
+          "color": "#D00017",
+          "role_id": "1569175628136059002"
+        },
+        "Gray": {
+          "manager_id": "1358932831354486907",
+          "balance": 1000000,
+          "players": [],
+          "emoji": "",
+          "color": "#D00017",
+          "role_id": "1569175671983317097"
+        },
+        "hgrehgb": {
+          "manager_id": "1358932831354486907",
+          "balance": 1000000,
+          "players": [],
+          "emoji": "",
+          "color": "#D00017",
+          "role_id": "1569175730586124400"
+        }
+      },
+      "release_requests": [],
+      "features": {
+        "overview": true,
+        "awards": true,
+        "fixtures": true,
+        "schedule": true,
+        "standings": true,
+        "totw": true,
+        "comp_settings": true,
+        "transfer_dashboard": true,
+        "teams": true,
+        "signings": true,
+        "loans": true,
+        "transfers": true,
+        "activity": true,
+        "stats_log": true,
+        "settings": true,
+        "profiles": true
+      },
+      "competitions": [
+        {
+          "id": "661a5090-b9d7-4d01-9f5c-40a7866ef8b8",
+          "display_name": "MLS",
+          "type": "league",
+          "points": {
+            "win": 3,
+            "draw": 1,
+            "loss": 0
+          },
+          "columns": [
+            "P",
+            "W",
+            "D",
+            "L",
+            "GD",
+            "Pts"
+          ],
+          "enrolled_teams": [
+            "Young Betis",
+            "hgrehgb",
+            "Gray",
+            "Black",
+            "Red",
+            "Blue",
+            "TEAM",
+            "Real Madrid"
+          ],
+          "channels": {
+            "standings": "1568081683381620878",
+            "fixtures": "1568081721964896368",
+            "totw": "1568083496558141581"
+          },
+          "gameweek": 1,
+          "season": 1,
+          "fixtures": [
+            {
+              "id": "37f8695f-5517-433b-af7b-6d476faf85b8",
+              "season": 1,
+              "gameweek": 1,
+              "home_team": "Black",
+              "away_team": "hgrehgb",
+              "completed": false
+            },
+            {
+              "id": "fe6ebbb3-d4fd-46c1-8b3c-cc896968748a",
+              "season": 1,
+              "gameweek": 1,
+              "home_team": "Red",
+              "away_team": "Gray",
+              "completed": false
+            },
+            {
+              "id": "8fe15e98-56f4-47c6-ad5e-551ba03dbbf8",
+              "season": 1,
+              "gameweek": 1,
+              "home_team": "Blue",
+              "away_team": "Young Betis",
+              "completed": false
+            },
+            {
+              "id": "90822fe2-dd38-4410-bc8c-ddca0284c97f",
+              "season": 1,
+              "gameweek": 1,
+              "home_team": "TEAM",
+              "away_team": "Real Madrid",
+              "completed": false
+            },
+            {
+              "id": "c9e03469-3709-4698-b615-6b7cad893c01",
+              "season": 1,
+              "gameweek": 2,
+              "home_team": "hgrehgb",
+              "away_team": "Red",
+              "completed": false
+            },
+            {
+              "id": "a14e9d97-da95-4c96-88f5-310e97e926bb",
+              "season": 1,
+              "gameweek": 2,
+              "home_team": "Black",
+              "away_team": "Young Betis",
+              "completed": false
+            },
+            {
+              "id": "1e56af79-248e-4a10-afb4-afed8955a975",
+              "season": 1,
+              "gameweek": 2,
+              "home_team": "Gray",
+              "away_team": "Real Madrid",
+              "completed": false
+            },
+            {
+              "id": "86b2bbdf-de96-47d4-b2d7-850c2b9db420",
+              "season": 1,
+              "gameweek": 2,
+              "home_team": "Blue",
+              "away_team": "TEAM",
+              "completed": false
+            },
+            {
+              "id": "a0748675-1a5c-4563-895e-ccfb972e2ff7",
+              "season": 1,
+              "gameweek": 3,
+              "home_team": "hgrehgb",
+              "away_team": "Young Betis",
+              "completed": false
+            },
+            {
+              "id": "acf77470-287f-4521-84da-4039a13afe01",
+              "season": 1,
+              "gameweek": 3,
+              "home_team": "Red",
+              "away_team": "Real Madrid",
+              "completed": false
+            },
+            {
+              "id": "aa755247-179c-4c53-b96a-09046cc92311",
+              "season": 1,
+              "gameweek": 3,
+              "home_team": "TEAM",
+              "away_team": "Black",
+              "completed": false
+            },
+            {
+              "id": "fc998cbc-6f60-4ae7-b093-474e177844ce",
+              "season": 1,
+              "gameweek": 3,
+              "home_team": "Blue",
+              "away_team": "Gray",
+              "completed": false
+            },
+            {
+              "id": "afb70f68-479a-4d90-b01c-bde817fe7527",
+              "season": 1,
+              "gameweek": 4,
+              "home_team": "hgrehgb",
+              "away_team": "Real Madrid",
+              "completed": false
+            },
+            {
+              "id": "0a7119ed-e220-47ac-a3da-8b928ccec7fd",
+              "season": 1,
+              "gameweek": 4,
+              "home_team": "TEAM",
+              "away_team": "Young Betis",
+              "completed": false
+            },
+            {
+              "id": "e0be5e12-fbe5-41b1-9c46-efd7a90340e0",
+              "season": 1,
+              "gameweek": 4,
+              "home_team": "Blue",
+              "away_team": "Red",
+              "completed": false
+            },
+            {
+              "id": "9af41d01-77ae-4fc3-8fb5-317c8cb73dfa",
+              "season": 1,
+              "gameweek": 4,
+              "home_team": "Black",
+              "away_team": "Gray",
+              "completed": false
+            },
+            {
+              "id": "46f2cee2-7f46-43e7-9772-afa75d3fc893",
+              "season": 1,
+              "gameweek": 5,
+              "home_team": "TEAM",
+              "away_team": "hgrehgb",
+              "completed": false
+            },
+            {
+              "id": "df3093de-1a3c-4454-b336-b30275b7d4de",
+              "season": 1,
+              "gameweek": 5,
+              "home_team": "Real Madrid",
+              "away_team": "Blue",
+              "completed": false
+            },
+            {
+              "id": "ec27a935-0d18-49bb-a8aa-5bc4f325d195",
+              "season": 1,
+              "gameweek": 5,
+              "home_team": "Gray",
+              "away_team": "Young Betis",
+              "completed": false
+            },
+            {
+              "id": "3472c4e5-9553-4e62-b9a0-301edfb04cc5",
+              "season": 1,
+              "gameweek": 5,
+              "home_team": "Black",
+              "away_team": "Red",
+              "completed": false
+            },
+            {
+              "id": "7c23ba16-0dda-4eb5-8cdc-4e142aee5634",
+              "season": 1,
+              "gameweek": 6,
+              "home_team": "hgrehgb",
+              "away_team": "Blue",
+              "completed": false
+            },
+            {
+              "id": "d27a2847-8f3b-4685-9bbc-d3f46c4264bd",
+              "season": 1,
+              "gameweek": 6,
+              "home_team": "TEAM",
+              "away_team": "Gray",
+              "completed": false
+            },
+            {
+              "id": "edad54d9-a137-46c6-aecb-4d1a250ae61a",
+              "season": 1,
+              "gameweek": 6,
+              "home_team": "Black",
+              "away_team": "Real Madrid",
+              "completed": false
+            },
+            {
+              "id": "d2df7305-5053-4958-978c-ea4247bdcb64",
+              "season": 1,
+              "gameweek": 6,
+              "home_team": "Red",
+              "away_team": "Young Betis",
+              "completed": false
+            },
+            {
+              "id": "21c77ac2-e2b2-468f-8568-47a687d60483",
+              "season": 1,
+              "gameweek": 7,
+              "home_team": "Gray",
+              "away_team": "hgrehgb",
+              "completed": false
+            },
+            {
+              "id": "14aa6185-d496-487d-b7a6-d3332f55d898",
+              "season": 1,
+              "gameweek": 7,
+              "home_team": "Blue",
+              "away_team": "Black",
+              "completed": false
+            },
+            {
+              "id": "95854cb2-3b56-4954-bad4-23b01b194653",
+              "season": 1,
+              "gameweek": 7,
+              "home_team": "Red",
+              "away_team": "TEAM",
+              "completed": false
+            },
+            {
+              "id": "6951b790-1f76-4d3c-8fdb-4f4e453ef0fe",
+              "season": 1,
+              "gameweek": 7,
+              "home_team": "Real Madrid",
+              "away_team": "Young Betis",
+              "completed": false
+            }
+          ],
+          "fixture_posts": {
+            "1": {
+              "channel_id": "1568081721964896368",
+              "total_messages": 1,
+              "message_ids": [
+                "1569176178755899573"
+              ]
+            }
+          },
+          "standings_posts": {
+            "1": {
+              "channel_id": "1568081683381620878",
+              "message_id": "1569200052524548097"
+            }
+          },
+          "gameweek_fixture_posts": {}
+        },
+        {
+          "id": "32b941fd-2e14-42db-be11-8d58f769d448",
+          "display_name": "USL Championship",
+          "type": "league",
+          "points": {
+            "win": 3,
+            "draw": 1,
+            "loss": 0
+          },
+          "columns": [
+            "P",
+            "W",
+            "D",
+            "L",
+            "GD",
+            "Pts"
+          ],
+          "enrolled_teams": [],
+          "channels": {
+            "standings": null,
+            "fixtures": null,
+            "totw": null
+          },
+          "gameweek": 1,
+          "season": 1,
+          "fixtures": [],
+          "fixture_posts": {},
+          "standings_posts": {},
+          "gameweek_fixture_posts": {}
+        },
+        {
+          "id": "92fb6a82-1c6d-46ea-8e04-bcfd14cc78cb",
+          "display_name": "MLS Next",
+          "type": "league",
+          "points": {
+            "win": 3,
+            "draw": 1,
+            "loss": 0
+          },
+          "columns": [
+            "P",
+            "W",
+            "D",
+            "L",
+            "GD",
+            "Pts"
+          ],
+          "enrolled_teams": [],
+          "channels": {
+            "standings": null,
+            "fixtures": null,
+            "totw": null
+          },
+          "gameweek": 1,
+          "season": 1,
+          "fixtures": [],
+          "fixture_posts": {},
+          "standings_posts": {},
+          "gameweek_fixture_posts": {}
+        }
+      ],
+      "season": 1,
+      "stats_log": [
+        {
+          "message_id": "1567756754211569686",
+          "competition_id": "661a5090-b9d7-4d01-9f5c-40a7866ef8b8",
+          "competition_name": "MLS",
+          "submitted_by": "1218982846266343448",
+          "created_at": "2026-11-08T20:26:37.902Z"
+        }
+      ],
+      "default_team_budget": 0,
+      "profiles": {},
+      "manager_role_id": null,
+      "manager_role_assignments": {},
+      "signing_offers": [
+        {
+          "id": "a8afe934-91c2-49f4-a20c-1489333f2dd7",
+          "player_id": "1330349371820081253",
+          "manager_id": "1330349371820081253",
+          "team_name": "Young Betis",
+          "created_at": 1794262324683,
+          "expires_at": 1794280324683,
+          "status": "accepted",
+          "decided_at": 1794262336040
+        }
+      ]
+    }
+  }
+}
