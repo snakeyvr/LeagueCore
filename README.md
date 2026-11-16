@@ -18,6 +18,8 @@ balances in a local JSON file.
    terminal session.
    Invite the bot to your server with the `bot` and `applications.commands`
    scopes.
+   For automatic welcome messages, enable **Server Members Intent** on the
+   application's Bot page in the Discord Developer Portal, then restart the bot.
 4. In each server, the server owner runs `/leagueconfig` to add teams, assign
    managers by Discord user ID, set starting balances, and turn features on or
    off. The bot initializes separate league data when it joins each server.
@@ -43,6 +45,17 @@ balances in a local JSON file.
   position, team, progression, and current stats.
 - `/leaderboard` — Publicly show the top 10 profiled players, ranked by profile
   points. Points use the existing goal, assist, and clean-sheet weights.
+- `/edit-stats player` — An authorized stat editor updates a member's goals,
+  assists, and clean sheets. The editor ID list is `STATS_EDITOR_IDS` near the
+  top of `bot.js`; add more Discord user IDs as quoted strings, separated by
+  commas, then restart the bot. Only IDs on that list can edit stats, even
+  through the owner's dashboard.
+- `/welcome channel logo` — User `1330349371820081253` sets the channel and a
+  permanent HTTPS image URL for automatic welcome messages. Each new member
+  is mentioned in an embed showing the server name and member count. Run the
+  command again to change the channel or logo. The bot needs View Channel,
+  Send Messages, and Embed Links in that channel. If a welcome fails after
+  setup, the error is logged in the bot's terminal.
 - `/add-result message_id competition_name` — Server owner adds a Discord
   message ID to the selected competition's Stats Log. The competition name must
   match a league or cup configured in Comp Settings. This logs the message ID;
@@ -121,10 +134,12 @@ the role assignments it made when that person no longer manages any team. The
 bot needs **Manage Roles**, and its highest role must be above the selected
 manager role.
 
-The **Edit Profile** area lets the server owner choose any server member and
-update their position, value, leaderboard rank, goals, assists, goalkeeper and
-defender clean sheets, and optional banner image URL. Profile points and tier
-are calculated automatically: goals are worth 10 points, assists 9, goalkeeper
+The **Edit Profile** area lets the server owner update a member's position,
+value, and leaderboard rank. Only authorized stat editors can update goals,
+assists, and goalkeeper and defender clean sheets; they can use `/edit-stats`.
+An owner who is also an authorized editor can use the dashboard's stats form,
+which also edits the optional banner image URL. Profile points and tier are
+calculated automatically: goals are worth 10 points, assists 9, goalkeeper
 clean sheets 24, and defender clean sheets 20. Tiers are Bronze (0–74), Silver
 (75–174), Gold (175–299), Elite (300–599), Platinum (600–799), Champion
 (800–999), and Unreal (1000+). Each newly added goal, assist, or clean sheet

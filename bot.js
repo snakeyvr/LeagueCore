@@ -28,6 +28,11 @@ const {
 
 class BotError extends Error {}
 
+const STATS_EDITOR_IDS = [
+  '1330349371820081253',
+];
+const WELCOME_MANAGER_ID = '1330349371820081253';
+
 const DEFAULT_FEATURES = {
   overview: true,
   awards: true,
@@ -605,6 +610,22 @@ class LeagueStore {
 
   ensureGuild(guildId) {
     this.read(guildId);
+  }
+
+  setWelcome(guildId, channelId, logoUrl) {
+    if (!this.validId(channelId)) throw new BotError('Choose a valid welcome channel.');
+    let url;
+    try {
+      url = new URL(logoUrl);
+    } catch {
+      throw new BotError('Enter a valid HTTPS image URL for the welcome logo.');
+    }
+    if (url.protocol !== 'https:' || logoUrl.length > 2048) {
+      throw new BotError('The welcome logo must be an HTTPS image URL of at most 2048 characters.');
+    }
+    const root = this.read(guildId);
+    root.guilds[guildId].welcome = { channel_id: String(channelId), logo_url: logoUrl };
+    this.write(root);
   }
 
   featureEnabled(guildId, feature) {
@@ -1357,6 +1378,26 @@ const commands = [
     .setName('leaderboard')
     .setDescription('Show the server players with the most profile points.'),
   new SlashCommandBuilder()
+    .setName('edit-stats')
+    .setDescription('Edit a server member’s stats (authorized editors only).')
+    .addUserOption((option) => option
+      .setName('player')
+      .setDescription('The server member whose stats to edit')
+      .setRequired(true)),
+  new SlashCommandBuilder()
+    .setName('welcome')
+    .setDescription('Set up automatic welcome messages.')
+    .addChannelOption((option) => option
+      .setName('channel')
+      .setDescription('Channel for welcome messages')
+      .addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)
+      .setRequired(true))
+    .addStringOption((option) => option
+      .setName('logo')
+      .setDescription('Permanent HTTPS image URL for the welcome logo')
+      .setMaxLength(2048)
+      .setRequired(true)),
+  new SlashCommandBuilder()
     .setName('sign')
     .setDescription('Send a five-hour signing offer to a server member.')
     .addUserOption((option) => option.setName('player').setDescription('The server member to sign').setRequired(true))
@@ -1386,7 +1427,7 @@ const commands = [
     .addStringOption((option) => option.setName('competition_name').setDescription('The existing competition name').setRequired(true)),
 ].map((command) => command.toJSON());
 
-const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers] });
 
 function configEmbed(guild) {
   const league = store.read(guild.id).guilds[guild.id];
@@ -1532,7 +1573,7 @@ function leaderboardEmbed(guild) {
   if (!entries.length) {
     return embed.addFields({
       name: 'NO PLAYER STATS YET',
-      value: 'The server owner can add player stats in `/leagueconfig` → Edit Profile.',
+      value: 'Authorized stat editors can add player stats with `/edit-stats`.',
     });
   }
 
@@ -1665,18 +1706,19 @@ function profileDetailsModal(guildId, userId) {
   return modal;
 }
 
-function profileStatsModal(guildId, userId) {
+function profileStatsModal(guildId, userId, statsOnly = false) {
   const profile = store.profile(guildId, userId);
   const modal = new ModalBuilder()
-    .setCustomId(`leagueconfig:profiles:modal:stats:${guildId}:${userId}`)
+    .setCustomId(`leagueconfig:profiles:modal:${statsOnly ? 'stats-only' : 'stats'}:${guildId}:${userId}`)
     .setTitle('Edit Current Stats');
-  for (const [key, label] of [
+  const fields = [
     ['goals', 'Goals'],
     ['assists', 'Assists'],
     ['goalkeeper_clean_sheets', 'Clean sheets (GK)'],
     ['defender_clean_sheets', 'Clean sheets (DEF)'],
-    ['banner_url', 'Profile banner image URL'],
-  ]) {
+  ];
+  if (!statsOnly) fields.push(['banner_url', 'Profile banner image URL']);
+  for (const [key, label] of fields) {
     addProfileTextInput(
       modal,
       profile,
@@ -2888,6 +2930,40 @@ function requireOwner(interaction) {
   }
 }
 
+function requireStatsEditor(interaction) {
+  if (!interaction.inGuild() || !STATS_EDITOR_IDS.includes(interaction.user.id)) {
+    throw new BotError('Only authorized stat editors can edit player stats.');
+  }
+}
+
+function requireWelcomeManager(interaction) {
+  if (!interaction.inGuild() || interaction.user.id !== WELCOME_MANAGER_ID) {
+    throw new BotError('Only the authorized welcome manager can configure welcome messages.');
+  }
+}
+
+function welcomeEmbed(member, logoUrl) {
+  return new EmbedBuilder()
+    .setColor(0xB68D2C)
+    .setTitle(`${member.guild.name} Welcomes You!`)
+    .setDescription(`Hello <@${member.id}>! Welcome to **${escapeMarkdown(member.guild.name)}**. We are now at **${member.guild.memberCount.toLocaleString('en-US')}** members!`)
+    .setImage(logoUrl);
+}
+
+async function validateWelcomeChannel(guild, channel) {
+  if (!channel || ![ChannelType.GuildText, ChannelType.GuildAnnouncement].includes(channel.type)) {
+    throw new BotError('Choose a server text or announcement channel for welcome messages.');
+  }
+  const botMember = guild.members.me || await guild.members.fetch(client.user.id);
+  const permissions = channel.permissionsFor(botMember);
+  if (!permissions?.has(PermissionFlagsBits.ViewChannel)
+    || !permissions.has(PermissionFlagsBits.SendMessages)
+    || !permissions.has(PermissionFlagsBits.EmbedLinks)) {
+    throw new BotError(`The bot needs **View Channel**, **Send Messages**, and **Embed Links** in <#${channel.id}>.`);
+  }
+  return channel;
+}
+
 async function syncManagerRoles(guild) {
   const league = store.read(guild.id).guilds[guild.id];
   const managerIds = new Set(
@@ -3464,6 +3540,7 @@ client.on('interactionCreate', async (interaction) => {
         if (userId === 'none') throw new BotError('Choose a server member first.');
         await interaction.showModal(profileDetailsModal(interaction.guildId, userId));
       } else if (interaction.customId.startsWith('leagueconfig:profiles:stats:')) {
+        requireStatsEditor(interaction);
         const userId = interaction.customId.split(':')[3];
         if (userId === 'none') throw new BotError('Choose a server member first.');
         await interaction.showModal(profileStatsModal(interaction.guildId, userId));
@@ -3883,13 +3960,18 @@ client.on('interactionCreate', async (interaction) => {
       interaction.isModalSubmit()
       && interaction.customId.startsWith('leagueconfig:profiles:modal:')
     ) {
-      requireOwner(interaction);
       const [, , , mode, guildId, userId] = interaction.customId.split(':');
       if (
         interaction.guildId !== guildId
-        || !['details', 'stats'].includes(mode)
+        || !['details', 'stats', 'stats-only'].includes(mode)
       ) {
         throw new BotError('This profile form is for a different server.');
+      }
+      if (mode === 'details') requireOwner(interaction);
+      else {
+        requireStatsEditor(interaction);
+        if (mode === 'stats') requireOwner(interaction);
+        store.featureEnabled(guildId, 'profiles');
       }
 
       let member;
@@ -3904,16 +3986,14 @@ client.on('interactionCreate', async (interaction) => {
 
       const keys = mode === 'details'
         ? ['position', 'value', 'leaderboard_rank']
-        : ['goals', 'assists', 'goalkeeper_clean_sheets', 'defender_clean_sheets', 'banner_url'];
+        : [...PROFILE_STAT_KEYS, ...(mode === 'stats' ? ['banner_url'] : [])];
       const updates = {};
       for (const key of keys) {
         const input = interaction.fields.getTextInputValue(key).trim();
         updates[key] = input || PROFILE_DEFAULTS[key];
       }
 
-      const numericKeys = mode === 'stats'
-        ? ['goals', 'assists', 'goalkeeper_clean_sheets', 'defender_clean_sheets']
-        : [];
+      const numericKeys = mode === 'details' ? [] : PROFILE_STAT_KEYS;
       for (const key of numericKeys) {
         if (!/^\d+$/.test(updates[key]) || !Number.isSafeInteger(Number(updates[key]))) {
           throw new BotError(`${key.replaceAll('_', ' ')} must be a whole number equal to or greater than zero.`);
@@ -3936,7 +4016,7 @@ client.on('interactionCreate', async (interaction) => {
       const valueIncrease = parseProfileValue(savedProfile.value) - previousValue;
       await interaction.reply({
         embeds: [profileEditorEmbed(interaction.guild, member)],
-        components: profileEditorComponents(interaction.guild, member.id),
+        components: mode === 'stats-only' ? [] : profileEditorComponents(interaction.guild, member.id),
         content: mode === 'details'
           ? `Profile details for ${member} saved.`
           : `Current stats for ${member} saved.${valueIncrease > 0
@@ -4220,6 +4300,24 @@ client.on('interactionCreate', async (interaction) => {
         });
         break;
       }
+      case 'edit-stats': {
+        requireStatsEditor(interaction);
+        store.featureEnabled(interaction.guildId, 'profiles');
+        const player = requireGuildMember(interaction, interaction.options.getUser('player'));
+        await interaction.showModal(profileStatsModal(interaction.guildId, player.id, true));
+        break;
+      }
+      case 'welcome': {
+        requireWelcomeManager(interaction);
+        const channel = interaction.options.getChannel('channel', true);
+        await validateWelcomeChannel(interaction.guild, channel);
+        store.setWelcome(interaction.guildId, channel.id, interaction.options.getString('logo', true).trim());
+        await interaction.reply({
+          content: `Welcome messages are now configured for <#${channel.id}>. Enable the Server Members Intent in the Discord Developer Portal.`,
+          ephemeral: true,
+        });
+        break;
+      }
       case 'add-result': {
         requireOwner(interaction);
         store.featureEnabled(interaction.guildId, 'stats_log');
@@ -4324,6 +4422,22 @@ client.on('interactionCreate', async (interaction) => {
   }
 });
 
+client.on('guildMemberAdd', async (member) => {
+  try {
+    const welcome = store.read(member.guild.id).guilds[member.guild.id].welcome;
+    if (!welcome) return;
+    const channel = member.guild.channels.cache.get(welcome.channel_id)
+      || await member.guild.channels.fetch(welcome.channel_id);
+    await validateWelcomeChannel(member.guild, channel);
+    await channel.send({
+      embeds: [welcomeEmbed(member, welcome.logo_url)],
+      allowedMentions: { users: [member.id] },
+    });
+  } catch (error) {
+    console.error(`Could not send welcome message in ${member.guild.name} (${member.guild.id}):`, error);
+  }
+});
+
 client.on('guildCreate', (guild) => {
   try {
     store.ensureGuild(guild.id);
@@ -4371,6 +4485,7 @@ module.exports = {
   PROFILE_POINT_WEIGHTS,
   PROFILE_TIERS,
   LeagueStore,
+  client,
   generateRoundRobinFixtures,
   currentSeasonFixtures,
   fixturePostEmbeds,
